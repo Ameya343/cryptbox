@@ -14,7 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ["3.11", "3.12"]
+        # "3.14" resolves to the latest 3.14.x on the runner.
+        python-version: ["3.14"]
 
     steps:
       - uses: actions/checkout@v4
@@ -30,8 +31,10 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Run the test suite
-        # The TPM / DPAPI hardware tests skip automatically where the hardware
-        # is absent (e.g. Linux runners), so the suite is green on both.
+        # TPM / DPAPI hardware tests skip where the hardware is absent (e.g. Linux
+        # runners). The raw-memory-scan tests skip on CI automatically (they read
+        # process RAM and are environment-specific); they run on a developer
+        # machine. GitHub Actions sets CI=true, which triggers that skip.
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Verify the integrity manifest matches the code

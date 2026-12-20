@@ -1,0 +1,16 @@
+; CryptBox keeps all source as LF. The integrity manifest hashes the exact
+; bytes of cryptbox/*.py, so a stray CRLF would make the check report a false
+; "modified". Keeping LF here means the manifest stays valid across machines.
+root = true
+
+[*]
+end_of_line = lf
+charset = utf-8
+insert_final_newline = true
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.{png,gif,jpg,jpeg,ico}]
+charset = unset
+insert_final_newline = false

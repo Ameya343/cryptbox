@@ -1,0 +1,15 @@
+# Normalise line endings: the repo stores LF, checkouts get the platform's.
+* text=auto eol=lf
+
+# Windows batch files must keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Treat these as binary so Git never mangles them or shows noisy diffs.
+*.png  binary
+*.gif  binary
+*.jpg  binary
+*.ico  binary
+
+# Keep generated screenshots out of language stats on GitHub.
+docs/images/** linguist-documentation

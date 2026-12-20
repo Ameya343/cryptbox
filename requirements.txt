@@ -1,0 +1,9 @@
+# CryptBox needs exactly one third-party package.
+#
+# ML-KEM and ML-DSA are reached through cryptography's bindings, which require
+# a build linked against OpenSSL 3.5 or newer. Version 46 is the first release
+# to expose both; the wheels on PyPI bundle a suitable OpenSSL, so a normal
+# `pip install` is enough on Windows, macOS and Linux.
+#
+# Everything else — tkinter, hashlib, secrets, json — ships with Python.
+cryptography>=46.0

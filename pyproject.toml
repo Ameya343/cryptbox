@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptbox"
+version = "1.0.0"
+description = "Encryption tool with a password-protected vault, post-quantum public keys, and optional TPM hardware binding."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = ["encryption", "cryptography", "post-quantum", "aes", "ml-kem", "tpm", "vault"]
+dependencies = [
+    "cryptography>=46.0",
+]
+
+# Add your name/handle here; email is optional and becomes public if included.
+authors = [
+    { name = "Ameya343" },
+]
+
+[project.urls]
+Homepage = "https://github.com/Ameya343/cryptbox"
+"Getting started" = "https://github.com/Ameya343/cryptbox/blob/main/GETTING_STARTED.md"
+
+[project.scripts]
+cryptbox = "cryptbox.gui:launch"
+cryptbox-cli = "cryptbox.cli:main"
+
+[tool.setuptools]
+packages = ["cryptbox", "cryptbox.gui"]
+
+[tool.setuptools.package-data]
+# The integrity reference must ship inside the package.
+cryptbox = ["_manifest.json"]

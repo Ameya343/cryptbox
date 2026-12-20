@@ -1,0 +1,30 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CryptBox logo">
+  <title>CryptBox</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6aa6f8"/>
+      <stop offset="1" stop-color="#3b6fd0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe8fb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded "box" tile -->
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#tile)"/>
+  <!-- Soft top sheen -->
+  <path d="M68 16 h120 a52 52 0 0 1 52 52 v20 a140 140 0 0 1 -224 0 v-20 a52 52 0 0 1 52 -52 z"
+        fill="#ffffff" opacity="0.10"/>
+
+  <!-- Padlock shackle -->
+  <path d="M96 116 V92 a32 32 0 0 1 64 0 V116"
+        fill="none" stroke="url(#metal)" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- Lock body -->
+  <rect x="78" y="110" width="100" height="82" rx="18" fill="url(#metal)"/>
+
+  <!-- Keyhole -->
+  <circle cx="128" cy="146" r="13" fill="#2a5bb0"/>
+  <path d="M123 150 h10 l4 28 h-18 z" fill="#2a5bb0"/>
+</svg>
